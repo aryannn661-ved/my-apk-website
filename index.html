@@ -396,3 +396,16 @@ loadAppsFromServer();
 const SUPABASE_URL = "https://mexfdtcdzzzxrvokbzup.supabase.co";
 
 const SUPABASE_KEY = "sb_publishable_AG4qKe_JYxjbDV1d7PR-0g_rL1L7H8N";
+if(!response.ok){
+   throw new Error("Database request failed: "+response.status);
+}
+if(!response.ok){
+   const errorText = await response.text();
+   throw new Error(
+     "Supabase Error " + response.status + ": " + errorText
+   );
+}
+statusText.textContent =
+"Database connection failed. Please check settings and RLS policy.";
+
+statusText.textContent = error.message;

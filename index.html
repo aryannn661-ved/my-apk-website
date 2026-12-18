@@ -4,148 +4,190 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>APK HUB - Android Apps</title>
+<meta name="theme-color" content="#080d19">
+<title>APK HUB | Discover Android Apps</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
+ margin:0;background:#080d19;color:#f5f7ff;
  font-family:Arial,sans-serif;
- background:#0b1020;
- color:white;
 }
 header{
- padding:22px 16px;
- background:#121a30;
- text-align:center;
+ padding:20px 16px;
+ background:linear-gradient(130deg,#142d49,#10172a);
+ border-bottom:1px solid #24334b;
 }
-.logo{font-size:27px;font-weight:bold;color:#62e6b5}
-header p{color:#aab4c8}
-.container{padding:18px;max-width:850px;margin:auto}
-input{
- width:100%;padding:15px;border:1px solid #34415c;
- border-radius:12px;background:#17213a;
- color:white;font-size:16px;
+nav,.container{max-width:1000px;margin:auto}
+nav{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:900;color:#56edb5}
+.logo span{color:white}
+.tag{color:#9eabc0;font-size:12px}
+.hero{padding:36px 0 22px;text-align:center}
+.hero h1{font-size:34px;margin:8px 0}
+.hero h1 span{color:#56edb5}
+.hero p{color:#a8b5c9;line-height:1.6}
+.container{padding:18px}
+.search{
+ width:100%;padding:16px;border-radius:14px;
+ background:#151f32;border:1px solid #34445d;
+ color:white;font-size:16px;outline:none;
 }
+.search:focus{border-color:#56edb5}
+h2{font-size:21px;margin-top:30px}
 .categories{
- display:flex;gap:9px;overflow-x:auto;
- margin:18px 0;
+ display:flex;gap:10px;overflow-x:auto;
+ padding:5px 0 12px;
 }
 .categories button{
- white-space:nowrap;padding:10px 15px;
- border:0;border-radius:20px;
- background:#202d49;color:white;
+ border:1px solid #34445d;background:#151f32;
+ color:white;padding:11px 17px;border-radius:25px;
+ white-space:nowrap;
 }
-.categories button.active{background:#35c99b;color:#061b15}
+.categories button.active{
+ background:#56edb5;color:#071c15;
+ border-color:#56edb5;font-weight:bold;
+}
 .grid{
  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
  gap:13px;
 }
 .card{
- background:#151f36;border:1px solid #273652;
- border-radius:15px;padding:15px;
+ background:#121c30;border:1px solid #283852;
+ padding:15px;border-radius:17px;
+ min-width:0;
 }
-.app-icon{
- font-size:35px;background:#253451;
- width:58px;height:58px;border-radius:14px;
+.appicon{
+ width:55px;height:55px;border-radius:15px;
  display:grid;place-items:center;
+ background:#243650;font-size:30px;
 }
-.card h3{margin-bottom:5px}
-.card p{color:#aab4c8;font-size:13px}
-.card a{
- display:block;text-align:center;
- padding:11px;margin-top:12px;
- background:#35c99b;color:#06251b;
- text-decoration:none;border-radius:9px;
- font-weight:bold;
+.card h3{margin:13px 0 5px;font-size:17px}
+.card p{color:#a6b3c7;font-size:13px;line-height:1.5}
+.version{font-size:11px;color:#56edb5}
+.download{
+ display:block;margin-top:13px;padding:11px;
+ background:#56edb5;color:#062016;
+ border-radius:10px;text-align:center;
+ text-decoration:none;font-size:13px;font-weight:bold;
 }
-footer{text-align:center;padding:25px;color:#8996ad}
-@media(max-width:380px){
- .grid{grid-template-columns:1fr}
+.download:hover{background:#38d99f}
+footer{
+ text-align:center;padding:30px 15px;
+ color:#8492a8;font-size:12px;
+}
+footer a{color:#56edb5}
+.empty{color:#a6b3c7;text-align:center;padding:25px}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hero h1{font-size:48px}
 }
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">⚡ APK HUB</div>
- <p>Your Android App Discovery Website</p>
+ <nav>
+  <div class="logo">⚡ APK<span> HUB</span></div>
+  <div class="tag">ANDROID APP DISCOVERY</div>
+ </nav>
+ <div class="hero">
+  <h1>Discover <span>Awesome Apps</span></h1>
+  <p>Explore Android apps in one simple place.</p>
+ </div>
 </header>
 
 <main class="container">
- <h2>Explore Apps</h2>
- <input id="search" type="search"
- placeholder="Search your favourite apps...">
+ <input class="search" id="search"
+ type="search" placeholder="🔍 Search apps...">
 
- <div class="categories">
-  <button class="active" data-category="All">All</button>
-  <button data-category="Browser">Browser</button>
-  <button data-category="Media">Media</button>
-  <button data-category="Communication">Communication</button>
+ <h2>Explore Categories</h2>
+ <div class="categories" id="categories">
+  <button class="active" data-cat="All">All Apps</button>
+  <button data-cat="Browser">Browser</button>
+  <button data-cat="Media">Media</button>
+  <button data-cat="Communication">Communication</button>
+  <button data-cat="Tools">Tools</button>
  </div>
 
- <div class="grid" id="apps">
+ <h2>Popular Apps</h2>
+ <div class="grid" id="appGrid">
 
-  <article class="card" data-category="Browser">
-   <div class="app-icon">🦊</div>
+  <article class="card" data-cat="Browser">
+   <div class="appicon">🦊</div>
    <h3>Firefox</h3>
-   <p>Category: Browser</p>
-   <p>Browse the internet with Firefox.</p>
-   <a href="https://www.mozilla.org/firefox/browsers/mobile/android/"
-   target="_blank" rel="noopener">Official Download</a>
+   <span class="version">Browser</span>
+   <p>Browse the internet with Mozilla Firefox.</p>
+   <a class="download"
+   href="https://www.mozilla.org/firefox/browsers/mobile/android/"
+   target="_blank" rel="noopener">Official Download ↗</a>
   </article>
 
-  <article class="card" data-category="Media">
-   <div class="app-icon">🎬</div>
-   <h3>VLC</h3>
-   <p>Category: Media</p>
-   <p>Open and play media files.</p>
-   <a href="https://www.videolan.org/vlc/download-android.html"
-   target="_blank" rel="noopener">Official Download</a>
+  <article class="card" data-cat="Media">
+   <div class="appicon">🎬</div>
+   <h3>VLC Player</h3>
+   <span class="version">Media Player</span>
+   <p>Play audio and video files on Android.</p>
+   <a class="download"
+   href="https://www.videolan.org/vlc/download-android.html"
+   target="_blank" rel="noopener">Official Download ↗</a>
   </article>
 
-  <article class="card" data-category="Communication">
-   <div class="app-icon">💬</div>
+  <article class="card" data-cat="Communication">
+   <div class="appicon">💬</div>
    <h3>WhatsApp</h3>
-   <p>Category: Communication</p>
-   <p>Message and call your contacts.</p>
-   <a href="https://www.whatsapp.com/android"
-   target="_blank" rel="noopener">Official Download</a>
+   <span class="version">Communication</span>
+   <p>Send messages and make calls.</p>
+   <a class="download"
+   href="https://www.whatsapp.com/android"
+   target="_blank" rel="noopener">Official Download ↗</a>
+  </article>
+
+  <article class="card" data-cat="Tools">
+   <div class="appicon">📁</div>
+   <h3>Files by Google</h3>
+   <span class="version">File Manager</span>
+   <p>Manage files and clean up storage.</p>
+   <a class="download"
+   href="https://play.google.com/store/apps/details?id=com.google.android.apps.nbu.files"
+   target="_blank" rel="noopener">Official Download ↗</a>
   </article>
 
  </div>
- <p id="empty" hidden>No apps found.</p>
+ <p class="empty" id="empty" hidden>No apps found.</p>
 </main>
 
 <footer>
- <p>APK HUB © 2026</p>
- <p>Always use trusted and official app sources.</p>
+ <p>⚡ APK HUB</p>
+ <p>Discover apps. Download safely.</p>
+ <p>Downloads lead to official developer sources.</p>
+ <p>© 2026 APK HUB</p>
 </footer>
 
 <script>
 const search=document.getElementById("search");
 const cards=[...document.querySelectorAll(".card")];
 const buttons=[...document.querySelectorAll(".categories button")];
-let category="All";
+let selected="All";
 
-function filterApps(){
- const term=search.value.toLowerCase();
+function update(){
  let count=0;
  cards.forEach(card=>{
-  const matchesName=card.innerText.toLowerCase().includes(term);
-  const matchesCategory=category==="All" ||
-    card.dataset.category===category;
-  card.hidden=!(matchesName && matchesCategory);
-  if(!card.hidden) count++;
+  const matchesText=card.innerText.toLowerCase()
+   .includes(search.value.toLowerCase());
+  const matchesCat=selected==="All" ||
+   card.dataset.cat===selected;
+  card.hidden=!(matchesText&&matchesCat);
+  if(!card.hidden)count++;
  });
- document.getElementById("empty").hidden=count!==0;
+ document.getElementById("empty").hidden=count>0;
 }
-search.addEventListener("input",filterApps);
-buttons.forEach(button=>{
- button.addEventListener("click",()=>{
-  category=button.dataset.category;
+search.addEventListener("input",update);
+buttons.forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  selected=btn.dataset.cat;
   buttons.forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
-  filterApps();
+  btn.classList.add("active");
+  update();
  });
 });
 </script>

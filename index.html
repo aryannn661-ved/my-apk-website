@@ -4,156 +4,87 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10152b">
-<title>APK HUB - Apps & Games</title>
+<meta name="theme-color" content="#090d1d">
+<title>APK ARENA | Apps & Games</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
 body{
  font-family:Arial,sans-serif;
- background:#0c1020;
- color:#f5f6ff;
+ background:#090d1d;
+ color:#fff;
  min-height:100vh;
 }
-
 header{
- background:#151b35;
- padding:22px 16px;
+ padding:25px 15px;
  text-align:center;
- border-bottom:1px solid #30395f;
+ background:linear-gradient(135deg,#171c42,#34216d);
+ border-bottom:1px solid #51468a;
 }
-
 .logo{
- font-size:30px;
- font-weight:bold;
- color:#8d9bff;
+ font-size:34px;
+ font-weight:900;
+ letter-spacing:2px;
+ color:#a9aaff;
+ text-shadow:0 0 18px #7777ff;
 }
-
-header p{
- color:#aeb7d5;
- margin-top:7px;
-}
-
-.container{
- max-width:1100px;
- margin:auto;
- padding:20px 15px;
-}
-
+header p{margin-top:8px;color:#c5c6ee}
+.container{max-width:1150px;margin:auto;padding:20px 15px}
+.hero{text-align:center;padding:25px 5px}
+.hero h1{font-size:27px;margin-bottom:10px}
+.hero p{color:#aeb6d4;line-height:1.5}
 .search{
- width:100%;
- padding:15px;
- border-radius:12px;
- border:1px solid #343e67;
- background:#171e39;
- color:white;
- font-size:16px;
+ width:100%;padding:16px;
+ background:#171d36;border:1px solid #3d4772;
+ border-radius:14px;color:white;font-size:16px;
  outline:none;
 }
-
-.categories{
- display:flex;
- gap:10px;
- margin:20px 0;
-}
-
+.categories{display:flex;gap:10px;margin:20px 0}
 .categories button{
- flex:1;
- padding:13px;
- border:0;
- border-radius:10px;
- background:#202947;
- color:white;
- font-weight:bold;
- cursor:pointer;
+ flex:1;padding:13px;border:1px solid #424b79;
+ border-radius:12px;background:#171e39;color:white;
+ font-weight:bold;cursor:pointer;
 }
-
 .categories button.active{
- background:#6878ff;
+ background:linear-gradient(135deg,#666dff,#a04cff);
+ border-color:transparent;
 }
-
-.status{
- color:#aeb7d5;
- font-size:13px;
- margin-bottom:15px;
-}
-
+.status{font-size:13px;color:#aeb7d5;margin-bottom:16px}
 .grid{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:16px;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:17px;
 }
-
 .card{
- background:#171e39;
- border:1px solid #30395f;
- border-radius:15px;
- padding:17px;
+ background:linear-gradient(145deg,#1b2343,#11172d);
+ border:1px solid #303c68;
+ border-radius:18px;padding:18px;
+ box-shadow:0 8px 25px #0005;
+ transition:.2s;
 }
-
+.card:hover{transform:translateY(-4px);border-color:#777aff}
 .app-icon{
- width:65px;
- height:65px;
- border-radius:15px;
- object-fit:cover;
- background:#293252;
+ width:70px;height:70px;border-radius:17px;
+ object-fit:cover;background:#303858;
 }
-
-.app-name{
- font-size:19px;
- font-weight:bold;
- margin:13px 0 7px;
-}
-
-.description{
- color:#b6bfdc;
- font-size:14px;
- line-height:1.5;
- min-height:40px;
-}
-
+.app-name{font-size:19px;font-weight:bold;margin:14px 0 8px}
+.description{font-size:14px;color:#b6bfdc;line-height:1.5;min-height:40px}
 .category-label{
- display:inline-block;
- background:#29345b;
- color:#aab5ff;
- padding:5px 9px;
- border-radius:20px;
+ display:inline-block;margin-top:12px;padding:6px 10px;
+ border-radius:20px;background:#29345b;color:#b5bcff;
  font-size:11px;
- margin:12px 0;
 }
-
 .download{
- display:block;
- text-align:center;
- padding:12px;
- background:#6878ff;
- color:white;
- border-radius:9px;
- text-decoration:none;
- font-weight:bold;
- margin-top:12px;
+ display:block;margin-top:15px;padding:13px;
+ text-align:center;text-decoration:none;color:white;
+ font-weight:bold;border-radius:10px;
+ background:linear-gradient(135deg,#596aff,#9a4cff);
 }
-
-.download:hover{
- background:#8290ff;
-}
-
-.empty{
- text-align:center;
- color:#aeb7d5;
- padding:35px 10px;
-}
-
-footer{
- text-align:center;
- color:#7883a7;
- padding:30px 10px;
- font-size:13px;
-}
-
+.empty{text-align:center;color:#aeb7d5;padding:35px 10px}
+footer{text-align:center;padding:30px 10px;color:#7883a7;font-size:13px}
 @media(max-width:500px){
- .logo{font-size:25px}
+ .logo{font-size:28px}
+ .hero h1{font-size:23px}
  .categories button{font-size:13px}
 }
 </style>
@@ -162,18 +93,19 @@ footer{
 <body>
 
 <header>
- <div class="logo">🚀 APK HUB</div>
- <p>Discover Apps & Games</p>
+ <div class="logo">⚔ APK ARENA</div>
+ <p>Your Ultimate Apps & Games Arena</p>
 </header>
 
-<div class="container">
+<main class="container">
 
- <input
-  class="search"
-  id="searchInput"
-  type="search"
-  placeholder="Search apps and games..."
- >
+ <section class="hero">
+  <h1>Discover Your Next Favorite App</h1>
+  <p>Explore apps and games in one place.</p>
+ </section>
+
+ <input class="search" id="searchInput"
+ type="search" placeholder="🔍 Search apps and games...">
 
  <div class="categories">
   <button class="active" id="allBtn">All</button>
@@ -181,147 +113,104 @@ footer{
   <button id="gamesBtn">Games</button>
  </div>
 
- <div class="status" id="status">
-  Connecting to APK HUB database...
- </div>
-
+ <div class="status" id="status">Connecting to APK ARENA database...</div>
  <div class="grid" id="appGrid"></div>
 
-</div>
+</main>
 
-<footer>
- © 2026 APK HUB. All Rights Reserved.
-</footer>
+<footer>© 2026 APK ARENA. All Rights Reserved.</footer>
 
 <script>
 
-// ===================================
 // SUPABASE SETTINGS
-// ===================================
 
 const SUPABASE_URL =
 "https://mexfdtcdzzzxrvokbzup.supabase.co";
 
-// 🔑 PUBLISHABLE KEY ("sb_publishable_AG4qKe_JYxjbDV1d7PR-0g_rL1L7H8N")
+// PUT YOUR PUBLISHABLE KEY ONLY HERE
 const SUPABASE_KEY =
-("sb_publishable_AG4qKe_JYxjbDV1d7PR-0g_rL1L7H8N")
+"sb_publishable_AG4qKe_JYxjbDV1d7PR-0g_rL1L7H8N";
 
-// ===================================
+// DO NOT PUT SECRET KEY HERE
 
-const grid = document.getElementById("appGrid");
-const statusText = document.getElementById("status");
-const searchInput = document.getElementById("searchInput");
+const grid=document.getElementById("appGrid");
+const statusText=document.getElementById("status");
+const searchInput=document.getElementById("searchInput");
 
-let allApps = [];
-let selectedCategory = "All";
+let allApps=[];
+let selectedCategory="All";
 
-// Check key
-function checkSettings(){
-
- if(SUPABASE_KEY === "PASTE_YOUR_PUBLISHABLE_KEY_HERE"){
-  throw new Error("Please add your Publishable Key.");
- }
-
- if(!SUPABASE_KEY.startsWith("sb_publishable_")){
-  throw new Error("Please check your Publishable Key.");
- }
-
-}
-
-// Create app card
 function createCard(app){
+ const card=document.createElement("div");
+ card.className="card";
 
- const card = document.createElement("div");
- card.className = "card";
+ const img=document.createElement("img");
+ img.className="app-icon";
+ img.alt=app.app_name||"App icon";
+ if(app.icon_url)img.src=app.icon_url;
+ img.onerror=()=>img.style.display="none";
 
- const img = document.createElement("img");
- img.className = "app-icon";
- img.alt = app.app_name || "App icon";
- img.src = app.icon_url || "";
- img.onerror = function(){
-  img.style.display = "none";
- };
+ const name=document.createElement("div");
+ name.className="app-name";
+ name.textContent=app.app_name||"Unnamed App";
 
- const name = document.createElement("div");
- name.className = "app-name";
- name.textContent = app.app_name || "Unnamed App";
+ const description=document.createElement("div");
+ description.className="description";
+ description.textContent=app.description||"No description available.";
 
- const description = document.createElement("div");
- description.className = "description";
- description.textContent = app.description || "No description available.";
+ const category=document.createElement("span");
+ category.className="category-label";
+ category.textContent=app.category||"Apps";
 
- const category = document.createElement("span");
- category.className = "category-label";
- category.textContent = app.category || "Apps";
-
- const download = document.createElement("a");
- download.className = "download";
- download.textContent = "Download";
+ const download=document.createElement("a");
+ download.className="download";
+ download.textContent=app.download_url?"Download":"Coming Soon";
 
  if(app.download_url){
-  download.href = app.download_url;
-  download.target = "_blank";
-  download.rel = "noopener noreferrer";
+  download.href=app.download_url;
+  download.target="_blank";
+  download.rel="noopener noreferrer";
  }else{
-  download.href = "#";
-  download.textContent = "Download unavailable";
-  download.style.opacity = "0.5";
-  download.addEventListener("click",function(e){
-   e.preventDefault();
-  });
+  download.href="#";
+  download.addEventListener("click",e=>e.preventDefault());
  }
 
  card.append(img,name,description,category,download);
-
  return card;
 }
 
-// Display apps
 function renderApps(){
+ grid.innerHTML="";
 
- grid.innerHTML = "";
+ const search=searchInput.value.toLowerCase().trim();
 
- const search = searchInput.value.toLowerCase().trim();
-
- const filtered = allApps.filter(app=>{
-
-  const matchesSearch =
-   (app.app_name || "").toLowerCase().includes(search) ||
-   (app.description || "").toLowerCase().includes(search);
-
-  const matchesCategory =
-   selectedCategory === "All" ||
-   (app.category || "Apps").toLowerCase() === selectedCategory.toLowerCase();
-
-  return matchesSearch && matchesCategory;
+ const filtered=allApps.filter(app=>{
+  const name=(app.app_name||"").toLowerCase();
+  const desc=(app.description||"").toLowerCase();
+  const matchesSearch=name.includes(search)||desc.includes(search);
+  const matchesCategory=selectedCategory==="All"||
+   (app.category||"Apps").toLowerCase()===selectedCategory.toLowerCase();
+  return matchesSearch&&matchesCategory;
  });
 
- if(filtered.length === 0){
-  grid.innerHTML =
-   '<div class="empty">No apps found.</div>';
+ if(!filtered.length){
+  grid.innerHTML='<div class="empty">No apps found.</div>';
   return;
  }
 
- filtered.forEach(app=>{
-  grid.appendChild(createCard(app));
- });
-
+ filtered.forEach(app=>grid.appendChild(createCard(app)));
 }
 
-// Load from Supabase
-async function loadAppsFromServer(){
-
+async function loadApps(){
  try{
+  if(SUPABASE_KEY==="PASTE_YOUR_PUBLISHABLE_KEY_HERE"){
+   throw new Error("Add your Supabase Publishable Key in the code.");
+  }
 
-  checkSettings();
-
-  statusText.textContent = "Loading apps...";
-
-  const response = await fetch(
-   SUPABASE_URL +
+  const response=await fetch(
+   SUPABASE_URL+
    "/rest/v1/apps?select=id,app_name,description,category,icon_url,download_url,created_at&order=created_at.desc",
    {
-    method:"GET",
     headers:{
      "apikey":SUPABASE_KEY,
      "Authorization":"Bearer "+SUPABASE_KEY
@@ -330,82 +219,41 @@ async function loadAppsFromServer(){
   );
 
   if(!response.ok){
-   throw new Error("Database request failed: "+response.status);
+   const error=await response.text();
+   throw new Error("Supabase Error "+response.status+": "+error);
   }
 
-  const data = await response.json();
-
-  allApps = Array.isArray(data) ? data : [];
-
-  statusText.textContent =
-   "Apps loaded from APK HUB database.";
-
+  const data=await response.json();
+  allApps=Array.isArray(data)?data:[];
+  statusText.textContent="Connected! Apps loaded from APK ARENA database.";
   renderApps();
 
  }catch(error){
-
   console.error(error);
-
-  statusText.textContent =
-   "Database connection failed. Please check settings and RLS policy.";
-
-  grid.innerHTML =
-   '<div class="empty">Unable to load apps. Please try again later.</div>';
-
+  statusText.textContent=error.message;
+  grid.innerHTML='<div class="empty">Unable to load apps. Check database settings.</div>';
  }
-
 }
 
-// Category buttons
 function setCategory(category){
-
- selectedCategory = category;
-
+ selectedCategory=category;
  document.querySelectorAll(".categories button")
  .forEach(button=>button.classList.remove("active"));
 
- if(category === "All"){
-  document.getElementById("allBtn").classList.add("active");
- }else if(category === "Apps"){
-  document.getElementById("appsBtn").classList.add("active");
- }else{
-  document.getElementById("gamesBtn").classList.add("active");
- }
+ const buttonId=category==="All"?"allBtn":
+  category==="Apps"?"appsBtn":"gamesBtn";
 
+ document.getElementById(buttonId).classList.add("active");
  renderApps();
 }
 
-document.getElementById("allBtn").onclick =
- ()=>setCategory("All");
-
-document.getElementById("appsBtn").onclick =
- ()=>setCategory("Apps");
-
-document.getElementById("gamesBtn").onclick =
- ()=>setCategory("Games");
-
+document.getElementById("allBtn").onclick=()=>setCategory("All");
+document.getElementById("appsBtn").onclick=()=>setCategory("Apps");
+document.getElementById("gamesBtn").onclick=()=>setCategory("Games");
 searchInput.addEventListener("input",renderApps);
 
-// Start website
-loadAppsFromServer();
+loadApps();
 
 </script>
-
 </body>
 </html>
-const SUPABASE_URL = "https://mexfdtcdzzzxrvokbzup.supabase.co";
-
-const SUPABASE_KEY = "sb_publishable_AG4qKe_JYxjbDV1d7PR-0g_rL1L7H8N";
-if(!response.ok){
-   throw new Error("Database request failed: "+response.status);
-}
-if(!response.ok){
-   const errorText = await response.text();
-   throw new Error(
-     "Supabase Error " + response.status + ": " + errorText
-   );
-}
-statusText.textContent =
-"Database connection failed. Please check settings and RLS policy.";
-
-statusText.textContent = error.message;

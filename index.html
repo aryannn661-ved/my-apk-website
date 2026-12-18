@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APK HUB - Android Apps</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0b1020;
+ color:white;
+}
+header{
+ padding:22px 16px;
+ background:#121a30;
+ text-align:center;
+}
+.logo{font-size:27px;font-weight:bold;color:#62e6b5}
+header p{color:#aab4c8}
+.container{padding:18px;max-width:850px;margin:auto}
+input{
+ width:100%;padding:15px;border:1px solid #34415c;
+ border-radius:12px;background:#17213a;
+ color:white;font-size:16px;
+}
+.categories{
+ display:flex;gap:9px;overflow-x:auto;
+ margin:18px 0;
+}
+.categories button{
+ white-space:nowrap;padding:10px 15px;
+ border:0;border-radius:20px;
+ background:#202d49;color:white;
+}
+.categories button.active{background:#35c99b;color:#061b15}
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
+}
+.card{
+ background:#151f36;border:1px solid #273652;
+ border-radius:15px;padding:15px;
+}
+.app-icon{
+ font-size:35px;background:#253451;
+ width:58px;height:58px;border-radius:14px;
+ display:grid;place-items:center;
+}
+.card h3{margin-bottom:5px}
+.card p{color:#aab4c8;font-size:13px}
+.card a{
+ display:block;text-align:center;
+ padding:11px;margin-top:12px;
+ background:#35c99b;color:#06251b;
+ text-decoration:none;border-radius:9px;
+ font-weight:bold;
+}
+footer{text-align:center;padding:25px;color:#8996ad}
+@media(max-width:380px){
+ .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">⚡ APK HUB</div>
+ <p>Your Android App Discovery Website</p>
+</header>
+
+<main class="container">
+ <h2>Explore Apps</h2>
+ <input id="search" type="search"
+ placeholder="Search your favourite apps...">
+
+ <div class="categories">
+  <button class="active" data-category="All">All</button>
+  <button data-category="Browser">Browser</button>
+  <button data-category="Media">Media</button>
+  <button data-category="Communication">Communication</button>
+ </div>
+
+ <div class="grid" id="apps">
+
+  <article class="card" data-category="Browser">
+   <div class="app-icon">🦊</div>
+   <h3>Firefox</h3>
+   <p>Category: Browser</p>
+   <p>Browse the internet with Firefox.</p>
+   <a href="https://www.mozilla.org/firefox/browsers/mobile/android/"
+   target="_blank" rel="noopener">Official Download</a>
+  </article>
+
+  <article class="card" data-category="Media">
+   <div class="app-icon">🎬</div>
+   <h3>VLC</h3>
+   <p>Category: Media</p>
+   <p>Open and play media files.</p>
+   <a href="https://www.videolan.org/vlc/download-android.html"
+   target="_blank" rel="noopener">Official Download</a>
+  </article>
+
+  <article class="card" data-category="Communication">
+   <div class="app-icon">💬</div>
+   <h3>WhatsApp</h3>
+   <p>Category: Communication</p>
+   <p>Message and call your contacts.</p>
+   <a href="https://www.whatsapp.com/android"
+   target="_blank" rel="noopener">Official Download</a>
+  </article>
+
+ </div>
+ <p id="empty" hidden>No apps found.</p>
+</main>
+
+<footer>
+ <p>APK HUB © 2026</p>
+ <p>Always use trusted and official app sources.</p>
+</footer>
+
+<script>
+const search=document.getElementById("search");
+const cards=[...document.querySelectorAll(".card")];
+const buttons=[...document.querySelectorAll(".categories button")];
+let category="All";
+
+function filterApps(){
+ const term=search.value.toLowerCase();
+ let count=0;
+ cards.forEach(card=>{
+  const matchesName=card.innerText.toLowerCase().includes(term);
+  const matchesCategory=category==="All" ||
+    card.dataset.category===category;
+  card.hidden=!(matchesName && matchesCategory);
+  if(!card.hidden) count++;
+ });
+ document.getElementById("empty").hidden=count!==0;
+}
+search.addEventListener("input",filterApps);
+buttons.forEach(button=>{
+ button.addEventListener("click",()=>{
+  category=button.dataset.category;
+  buttons.forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  filterApps();
+ });
+});
+</script>
+</body>
+</html>
